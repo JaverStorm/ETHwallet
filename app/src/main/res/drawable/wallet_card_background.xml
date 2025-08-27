@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- Black Right Section -->
+    <item>
+        <shape android:shape="rectangle">
+            <solid android:color="#333333" />
+            <corners android:radius="12dp" />
+        </shape>
+    </item>
+    <!-- Yellow Left Section with Gradient -->
+    <item android:right="120dp"> <!-- Approximately 40% of 300dp width -->
+        <shape android:shape="rectangle">
+            <gradient
+                android:startColor="#FFC107"
+                android:endColor="#FFCA28"
+                android:angle="0" />
+            <corners android:radius="12dp" />
+        </shape>
+    </item>
+    <!-- White Chip Rectangle -->
+    <item android:left="16dp" android:top="16dp" android:width="40dp" android:height="24dp">
+        <shape android:shape="rectangle">
+            <solid android:color="#FFFFFF" />
+            <corners android:radius="4dp" />
+        </shape>
+    </item>
+    <!-- Wallet Text (simulated with a placeholder) -->
+    <item android:left="16dp" android:top="8dp">
+        <rotate android:fromDegrees="0" android:toDegrees="0">
+            <shape android:shape="rectangle">
+                <solid android:color="#00000000" />
+                <size android:width="80dp" android:height="20dp" />
+            </shape>
+        </rotate>
+    </item>
+</layer-list>

@@ -1,0 +1,94 @@
+plugins {
+    alias(libs.plugins.android.application)
+}
+
+android {
+    namespace 'com.example.wallet'
+    compileSdk 34
+
+    defaultConfig {
+        applicationId "com.example.wallet"
+        minSdk 27
+        targetSdk 34
+        versionCode 1
+        versionName "1.0"
+
+        testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+        }
+    }
+
+    packaging {
+        resources {
+            excludes += [
+                    'META-INF/DEPENDENCIES',
+                    'META-INF/LICENSE',
+                    'META-INF/LICENSE.txt',
+                    'META-INF/NOTICE',
+                    'META-INF/NOTICE.txt',
+                    'META-INF/rxjava.properties',
+                    'META-INF/*.RSA',
+                    'META-INF/*.DSA',
+                    'META-INF/*.SF',
+                    'META-INF/versions/9/module-info.class',
+                    'META-INF/BCKEY.*',
+                    'org/bouncycastle/x509/CertPathReviewerMessages_de.properties' // Исключение дублирующегося ресурса
+            ]
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_1_8
+        targetCompatibility JavaVersion.VERSION_1_8
+    }
+
+    buildFeatures {
+        viewBinding true
+    }
+}
+
+dependencies {
+    // Основные Android-библиотеки
+    implementation 'androidx.appcompat:appcompat:1.6.1'
+    implementation 'com.google.android.material:material:1.12.0'
+    implementation 'androidx.constraintlayout:constraintlayout:2.1.4'
+    implementation 'androidx.navigation:navigation-fragment:2.7.7'
+    implementation 'androidx.navigation:navigation-ui:2.7.7'
+    implementation 'androidx.recyclerview:recyclerview:1.3.2'
+    implementation 'androidx.cardview:cardview:1.0.0'
+
+    // Web3j с исключениями для конфликтующих BouncyCastle
+    implementation('org.web3j:core:4.8.7') {
+        exclude group: 'org.bouncycastle'
+    }
+
+    // Bitcoinj с исключениями для конфликтующих BouncyCastle
+    implementation('org.bitcoinj:bitcoinj-core:0.16.2') {
+        exclude group: 'org.bouncycastle'
+    }
+
+    // BouncyCastle (единая версия)
+    implementation 'org.bouncycastle:bcprov-jdk15on:1.70'
+    implementation 'org.bouncycastle:bcpkix-jdk15on:1.70'
+
+    // EncryptedSharedPreferences
+    implementation 'androidx.security:security-crypto:1.1.0-alpha06'
+
+    // Room для хранения транзакций
+    implementation 'androidx.room:room-runtime:2.6.1'
+    annotationProcessor 'androidx.room:room-compiler:2.6.1'
+    implementation 'com.journeyapps:zxing-android-embedded:4.3.0'
+    // Retrofit для Etherscan API
+    implementation 'com.squareup.retrofit2:retrofit:2.11.0'
+    implementation 'com.squareup.retrofit2:converter-gson:2.11.0'
+    implementation 'com.google.zxing:core:3.5.3'
+    // Тестирование
+    testImplementation 'junit:junit:4.13.2'
+    androidTestImplementation 'androidx.test.ext:junit:1.2.1'
+    androidTestImplementation 'androidx.test.espresso:espresso-core:3.6.1'
+}

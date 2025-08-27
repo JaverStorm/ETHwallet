@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <item name="qr_image" type="id" />
+    <item name="hashrate_input" type="id" />
+    <item name="qr_button" type="id" />
+    <item name="transaction_button" type="id" />
+    <item name="mining_button" type="id" />
+    <item name="result_text" type="id" />
+    <item name="amount_input" type="id" />
+    <item name="address_input" type="id" />
+    <item name="electricity_cost_input" type="id" />
+    <item name="power_input" type="id" />
+</resources>

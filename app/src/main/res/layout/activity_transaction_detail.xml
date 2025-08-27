@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:padding="16dp">
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Детали транзакции"
+        android:textSize="24sp"
+        android:layout_gravity="center"
+        android:layout_marginBottom="16dp"/>
+
+    <TextView
+        android:id="@+id/tx_hash_text"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Хэш: "
+        android:layout_marginBottom="8dp"/>
+
+    <TextView
+        android:id="@+id/tx_amount_text"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Сумма: "
+        android:layout_marginBottom="8dp"/>
+
+    <TextView
+        android:id="@+id/tx_timestamp_text"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Время: "
+        android:layout_marginBottom="8dp"/>
+
+    <TextView
+        android:id="@+id/tx_gas_used_text"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Газ:"
+        android:layout_marginBottom="8dp"/>
+
+    <TextView
+        android:id="@+id/tx_status_text"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Статус: "
+        android:layout_marginBottom="8dp"/>
+
+    <TextView
+        android:id="@+id/tx_from_text"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Отправитель: "
+        android:layout_marginBottom="8dp"/>
+
+    <TextView
+        android:id="@+id/tx_to_text"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Получатель:"
+        android:layout_marginBottom="8dp"/>
+
+    <TextView
+        android:id="@+id/tx_gas_price_text"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Цена газа: "
+        android:layout_marginBottom="8dp"/>
+
+</LinearLayout>
